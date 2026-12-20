@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#6B3FA0" />
+  <title>筋トレMEMO 個人版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nogi: {
+              DEFAULT: '#6B3FA0',
+              dark: '#522E7D',
+              soft: '#8B5FC0',
+              tint: '#F4EFFA',
+              border: '#DDD0EE',
+            },
+            surface: '#FAF9FC',
+            ink: '#1E1B24',
+            muted: '#575063',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #EFEBF5;
+      color: #1E1B24;
+      font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: #FAF9FC;
+      box-shadow: 0 0 32px rgba(107, 63, 160, 0.08);
+      position: relative;
+      padding-bottom: 84px;
+    }
+    /* Crisp number inputs for presbyopia readability */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .touch-btn {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+    /* Custom scrollbar for horizontal filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Toast animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: fadeSlideUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header id="appHeader" class="sticky top-0 z-30 bg-nogi text-white shadow-md">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+            </svg>
+          </div>
+          <h1 class="text-lg font-black tracking-tight truncate">筋トレMEMO <span class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full ml-1">個人版</span></h1>
+        </div>
+        <div id="daysSinceBadge" class="shrink-0 bg-white text-nogi font-black text-xs px-3 py-1.5 rounded-full shadow-sm tabular-nums">
+          読込中...
+        </div>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="mainContent" class="p-3 space-y-4">
+      <!-- Dynamic Content Injected Here -->
+    </main>
+
+    <!-- Bottom Navigation (4 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-white border-t border-nogi-border shadow-[0_-4px_20px_rgba(30,27,36,0.06)]">
+      <div class="grid grid-cols-4 h-[72px] px-1">
+        <button data-tab="home" class="nav-btn touch-btn flex flex-col items-center justify-center gap-1 rounded-xl m-1 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[12px] font-bold">ホーム</span>
+        </button>
+        <button data-tab="record" class="nav-btn touch-btn flex flex-col items-center justify-center gap-1 rounded-xl m-1 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span class="text-[12px] font-bold">記録</span>
+        </button>
+        <button data-tab="exercises" class="nav-btn touch-btn flex flex-col items-center justify-center gap-1 rounded-xl m-1 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span class="text-[12px] font-bold">種目</span>
+        </button>
+        <button data-tab="history" class="nav-btn touch-btn flex flex-col items-center justify-center gap-1 rounded-xl m-1 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
+          <span class="text-[12px] font-bold">履歴/分析</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Modal / Overlay Container -->
+    <div id="modalRoot" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[1px] flex items-end sm:items-center justify-center">
+      <div id="modalContent" class="w-full max-w-[480px] max-h-[92dvh] bg-surface rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-y-auto flex flex-col"></div>
+    </div>
+
+    <!-- Focused Exercise Input View (Full-screen overlay) -->
+    <div id="focusInputRoot" class="hidden fixed inset-0 z-50 bg-surface overflow-y-auto">
+      <div id="focusInputContent" class="w-full max-w-[480px] mx-auto min-h-dvh pb-24 bg-surface"></div>
+    </div>
+
+    <!-- Hidden File Inputs for Restore -->
+    <input type="file" id="jsonFullImportInput" accept=".json,application/json" class="hidden" />
+    <input type="file" id="jsonMonthImportInput" accept=".json,application/json" class="hidden" />
+
+    <!-- Toast Container -->
+    <div id="toastRoot" class="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center w-[90%] max-w-[420px]"></div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. 定数・ユーティリティ
+     *************************************************************************/
+    const STORAGE_KEY = 'kintore_memo_personal_v1';
+    const BODY_PARTS = ['胸', '背中', '腹筋', '脚', '肩', '腕', '有酸素'];
+    const CONDITIONS = [
+      { id: 'good', label: '良好', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+      { id: 'normal', label: '普通', color: 'bg-nogi-tint text-nogi-dark border-nogi-border' },
+      { id: 'tired', label: '疲労あり', color: 'bg-amber-100 text-amber-900 border-amber-300' },
+      { id: 'caution', label: '要注意', color: 'bg-rose-100 text-rose-900 border-rose-300' },
+    ];
+
+    const KG_TO_LBS = 2.20462;
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function todayISO() {
+      // ローカル日付 (YYYY-MM-DD)
+      const d = new Date();
+      return formatDateISO(d);
+    }
+
+    function formatDateISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function diffDays(isoA, isoB) {
+      // isoB - isoA in days
+      const a = parseISO(isoA).getTime();
+      const b = parseISO(isoB).getTime();
+      return Math.round((b - a) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatRelativeJP(iso) {
+      const d = diffDays(iso, todayISO());
+      if (d === 0) return '今日';
+      if (d === 1) return '1日前';
+      if (d > 1) return `${d}日前`;
+      return `${Math.abs(d)}日後`;
+    }
+
+    function calcRM(weightKg, reps) {
+      const w = parseFloat(weightKg);
+      const r = parseInt(reps, 10);
+      if (!w || w <= 0 || !r || r <= 0) return 0;
+      if (r === 1) return w;
+      return Math.round(w * (1 + r / 30) * 100) / 100;
+    }
+
+    function displayWeight(weightKg, unit = 'kg') {
+      if (weightKg === null || weightKg === undefined || weightKg === '' || isNaN(weightKg)) return '-';
+      const val = unit === 'lbs' ? Number(weightKg) * KG_TO_LBS : Number(weightKg);
+      return `${val.toFixed(1)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-700' : type === 'success' ? 'bg-emerald-700' : 'bg-ink';
+      el.className = `toast-anim ${bg} text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-lg text-center`;
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    /*************************************************************************
+     * 2. 初期シードデータ & 永続化 (LocalStorage)
+     *************************************************************************/
+    function createSeedData() {
+      return {
+        version: 1,
+        settings: {
+          unit: 'kg',
+          defaultTimerSec: 60,
+        },
+        exercises: [
+          {
+            id: 'ex_bench',
+            part: '胸',
+            name: 'ベンチプレス',
+            formMemo: 'バー12 安全バー15、Vの字で降ろす。\n肘は体に近づける。ハムに力が入るように。',
+            links: [
+              { id: 'lnk_1', type: 'youtube', title: 'ベンチプレスのフォーム解説', url: 'https://www.youtube.com/results?search_query=ベンチプレス+フォーム' },
+              { id: 'lnk_2', type: 'site', title: '参考記事：ブリッジと脚の踏ん張り方', url: 'https://www.google.com/search?q=ベンチプレス+フォーム+コツ' }
+            ]
+          },
+          {
+            id: 'ex_iso_incline',
+            part: '胸',
+            name: 'ISO LATERAL INCLINE PRESS',
+            formMemo: 'プッシュより引く時を集中',
+            links: []
+          },
+          {
+            id: 'ex_iso_decline',
+            part: '胸',
+            name: 'ISO LATERAL DECLINE PRESS',
+            formMemo: '胸下部に効かせる意識でゆっくり下ろす',
+            links: []
+          },
+          {
+            id: 'ex_lat',
+            part: '背中',
+            name: 'ラットプルダウン',
+            formMemo: '肩甲骨を下げてから肘を引く。反動を使わない。',
+            links: []
+          },
+          {
+            id: 'ex_assist_chin',
+            part: '背中',
+            name: 'ASSIST Chin',
+            formMemo: '胸をバーに近づけるイメージ',
+            links: []
+          },
+          {
+            id: 'ex_cable_crunch',
+            part: '腹筋',
+            name: 'ケーブルクランチ',
+            formMemo: '腰を丸めておへそを覗き込む',
+            links: []
+          },
+          {
+            id: 'ex_seated_side_raise',
+            part: '肩',
+            name: 'シーテッドサイドレイズ',
+            formMemo: '小指側をやや上げ、肘から引き上げる。僧帽筋に力を入れない。',
+            links: []
+          },
+          {
+            id: 'ex_abduction',
+            part: '脚',
+            name: 'アブダクション',
+            formMemo: '上体を少し前傾させてお尻の横（中殿筋）で開く。',
+            links: []
+          },
+        ],
+        workouts: {
+          '2026-10-26': {
+            date: '2026-10-26',
+            condition: 'good',
+            injuryMemo: '',
+            dailyMemo: '調子よく追い込めた。',
+            entries: [
+              {
+                id: 'ent_1026_1',
+                exerciseId: 'ex_bench',
+                sets: [
+                  { id: 's1', weight: 10.0, reps: 10, done: true, memo: '' },
+                  { id: 's2', weight: 10.0, reps: 9, done: true, memo: '' },
+                  { id: 's3', weight: 10.0, reps: 8, done: true, memo: '' },
+                ]
+              },
+              {
+                id: 'ent_1026_2',
+                exerciseId: 'ex_lat',
+                sets: [
+                  { id: 's4', weight: 26.0, reps: 18, done: true, memo: '' },
+                  { id: 's5', weight: 32.0, reps: 12, done: true, memo: '' },
+                ]
+              }
+            ]
+          },
+          '2026-11-08': {
+            date: '2026-11-08',
+            condition: 'normal',
+            injuryMemo: '少し左肩に違和感あり',
+            dailyMemo: '前回よりベンチの回数を意識',
+            entries: [
+              {
+                id: 'ent_1108_1',
+                exerciseId: 'ex_bench',
+                sets: [
+                  { id: 's6', weight: 10.0, reps: 10, done: true, memo: 'バー12 安全バー15、Vの字で降ろす' },
+                  { id: 's7', weight: 10.0, reps: 10, done: true, memo: '肘は体に近づける' },
+                  { id: 's8', weight: 10.0, reps: 7, done: true, memo: 'ハムに力が入るように' },
+                  { id: 's9', weight: 10.0, reps: 8, done: true, memo: 'ベンチは前に出す' },
+                  { id: 's10', weight: 10.0, reps: 8, done: true, memo: 'フォーム安定' },
+                ]
+              },
+              {
+                id: 'ent_1108_2',
+                exerciseId: 'ex_lat',
+                sets: [
+                  { id: 's11', weight: 26.0, reps: 20, done: true, memo: '肩甲骨下制を意識' },
+                  { id: 's12', weight: 35.5, reps: 10, done: true, memo: 'ラスト少し反動あり' },
+                ]
+              }
+            ]
+          },
+          '2026-12-20': {
+            date: '2026-12-20',
+            condition: 'good',
+            injuryMemo: 'ケガなし。ウォームアップ念入りに実施。',
+            dailyMemo: '年末に向けて継続中！',
+            entries: [
+              {
+                id: 'ent_1220_1',
+                exerciseId: 'ex_iso_incline',
+                sets: [
+                  { id: 's13', weight: '', reps: '', done: false, memo: '' },
+                ]
+              },
+              {
+                id: 'ent_1220_2',
+                exerciseId: 'ex_bench',
+                sets: [
+                  { id: 's14', weight: 10.0, reps: 10, done: true, memo: '' },
+                  { id: 's15', weight: 10.0, reps: 10, done: true, memo: '' },
+                  { id: 's16', weight: 10.0, reps: 7, done: true, memo: '3セット目粘った' },
+                  { id: 's17', weight: 10.0, reps: 8, done: true, memo: 'ベンチは前に出す' },
+                  { id: 's18', weight: 10.0, reps: 8, done: true, memo: '' },
+                ]
+              },
+              {
+                id: 'ent_1220_3',
+                exerciseId: 'ex_lat',
+                sets: [
+                  { id: 's19', weight: 26.0, reps: 20, done: true, memo: '' },
+                  { id: 's20', weight: 35.5, reps: '', done: false, memo: '' },
+                  { id: 's21', weight: 35.5, reps: '', done: false, memo: '' },
+                ]
+              }
+            ]
+          }
+        }
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seed = createSeedData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed.exercises || !parsed.workouts) throw new Error('Invalid data');
+        if (!parsed.settings) parsed.settings = { unit: 'kg', defaultTimerSec: 60 };
+        // 旧youtubeLinksをlinksへ自動移行
+        parsed.exercises.forEach(ex => {
+          if (!Array.isArray(ex.links)) {
+            ex.links = (ex.youtubeLinks || []).map(l => ({
+              id: l.id || uid('lnk'),
+              type: 'youtube',
+              title: l.title || '参考動画',
+              url: l.url
+            }));
+          }
+        });
+        return parsed;
+      } catch (e) {
+        const seed = createSeedData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+    }
+
+    let db = loadData();
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    /*************************************************************************
+     * 3. アプリ状態 & 集計ヘルパー
+     *************************************************************************/
+    const state = {
+      activeTab: 'home', // 'home' | 'record' | 'exercises' | 'history'
+      selectedDate: todayISO(),
+      homeCalYear: parseISO(todayISO()).getFullYear(),
+      homeCalMonth: parseISO(todayISO()).getMonth(), // 0-11
+      historyPart: 'ALL',
+      historyView: 'calendar', // 'calendar' | 'graph'
+      historyCalYear: parseISO(todayISO()).getFullYear(),
+      historyCalMonth: parseISO(todayISO()).getMonth(),
+      historyGraphExId: 'ex_bench',
+      conditionOpen: true,
+      focusEntryId: null,
+      // Timer state
+      timerSec: 60,
+      timerRemain: 60,
+      timerRunning: false,
+      timerInterval: null,
+    };
+
+    function getExercise(id) {
+      return db.exercises.find(e => e.id === id) || null;
+    }
+
+    function getWorkout(dateISO) {
+      return db.workouts[dateISO] || null;
+    }
+
+    function ensureWorkout(dateISO) {
+      if (!db.workouts[dateISO]) {
+        db.workouts[dateISO] = {
+          date: dateISO,
+          condition: 'normal',
+          injuryMemo: '',
+          dailyMemo: '',
+          entries: []
+        };
+      }
+      return db.workouts[dateISO];
+    }
+
+    function calcWorkoutStats(w) {
+      if (!w || !w.entries) return { exercises: 0, sets: 0, reps: 0, volume: 0 };
+      let exercises = w.entries.length;
+      let sets = 0;
+      let reps = 0;
+      let volume = 0;
+      w.entries.forEach(ent => {
+        (ent.sets || []).forEach(s => {
+          sets += 1;
+          const r = parseInt(s.reps, 10) || 0;
+          const wt = parseFloat(s.weight) || 0;
+          reps += r;
+          volume += wt * r;
+        });
+      });
+      return { exercises, sets, reps, volume: Math.round(volume * 10) / 10 };
+    }
+
+    function getLoggedDatesSorted(desc = true) {
+      const dates = Object.keys(db.workouts).filter(d => {
+        const w = db.workouts[d];
+        return w && w.entries && w.entries.length > 0;
+      });
+      dates.sort((a, b) => desc ? b.localeCompare(a) : a.localeCompare(b));
+      return dates;
+    }
+
+    function getLastUsedInfo(exerciseId, beforeDateISO = null) {
+      const dates = getLoggedDatesSorted(true);
+      for (const d of dates) {
+        if (beforeDateISO && d >= beforeDateISO) continue;
+        const w = db.workouts[d];
+        const ent = (w.entries || []).find(e => e.exerciseId === exerciseId);
+        if (ent && ent.sets && ent.sets.length > 0) {
+          const validWeights = ent.sets.map(s => parseFloat(s.weight)).filter(v => !isNaN(v) && v > 0);
+          const maxWeight = validWeights.length ? Math.max(...validWeights) : null;
+          return { date: d, sets: ent.sets, maxWeight };
+        }
+      }
+      return null;
+    }
+
+    function getLastTrainedDateForPart(part) {
+      const partExIds = new Set(db.exercises.filter(e => e.part === part).map(e => e.id));
+      const dates = getLoggedDatesSorted(true);
+      for (const d of dates) {
+        const w = db.workouts[d];
+        if ((w.entries || []).some(e => partExIds.has(e.exerciseId))) {
+          return d;
+        }
+      }
+      return null;
+    }
+
+    function updateDaysSinceBadge() {
+      const badge = document.getElementById('daysSinceBadge');
+      const dates = getLoggedDatesSorted(true);
+      if (dates.length === 0) {
+        badge.textContent = '記録なし';
+        return;
+      }
+      const latest = dates[0];
+      const d = diffDays(latest, todayISO());
+      if (d === 0) {
+        badge.textContent = '本日実施済み';
+      } else if (d > 0) {
+        badge.textContent = `前回から ${d}日経過`;
+      } else {
+        badge.textContent = `最新: ${latest}`;
+      }
+    }
+
+    function getPeriodStats(days) {
+      const today = todayISO();
+      let volume = 0;
+      let count = 0;
+      getLoggedDatesSorted(true).forEach(d => {
+        const diff = diffDays(d, today);
+        if (diff >= 0 && diff < days) {
+          volume += calcWorkoutStats(db.workouts[d]).volume;
+          count += 1;
+        }
+      });
+      return { volumeKg: volume, volumeTon: (volume / 1000).toFixed(2), days: count };
+    }
+
+    function getWeeklyBuckets() {
+      // 今週(0〜6日前) 〜 5週前
+      const today = todayISO();
+      const buckets = [
+        { label: '今週', vol: 0 },
+        { label: '1週前', vol: 0 },
+        { label: '2週前', vol: 0 },
+        { label: '3週前', vol: 0 },
+        { label: '4週前', vol: 0 },
+        { label: '5週前', vol: 0 },
+      ];
+      getLoggedDatesSorted(true).forEach(d => {
+        const diff = diffDays(d, today);
+        if (diff >= 0 && diff < 42) {
+          const idx = Math.floor(diff / 7);
+          if (buckets[idx]) buckets[idx].vol += calcWorkoutStats(db.workouts[d]).volume;
+        }
+      });
+      return buckets;
+    }
+
+    /*************************************************************************
+     * 4. ナビゲーション & レンダリング分岐
+     *************************************************************************/
+    function switchTab(tab) {
+      state.activeTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function jumpToDate(dateISO) {
+      state.selectedDate = dateISO;
+      state.activeTab = 'record';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        if (isActive) {
+          btn.className = 'nav-btn touch-btn flex flex-col items-center justify-center gap-1 rounded-xl m-1 transition-colors bg-nogi-tint text-nogi';
+        } else {
+          btn.className = 'nav-btn touch-btn flex flex-col items-center justify-center gap-1 rounded-xl m-1 transition-colors text-muted hover:bg-gray-50';
+        }
+      });
+    }
+
+    function render() {
+      updateDaysSinceBadge();
+      updateNavHighlight();
+      const main = document.getElementById('mainContent');
+      if (state.activeTab === 'home') {
+        renderHome(main);
+      } else if (state.activeTab === 'record') {
+        renderRecord(main);
+      } else if (state.activeTab === 'exercises') {
+        renderExercises(main);
+      } else if (state.activeTab === 'history') {
+        renderHistory(main);
+      }
+    }
+
+    /*************************************************************************
+     * 5. タブ1: ホーム (Home)
+     *************************************************************************/
+    function buildCalendarGrid(year, month, activeDatesSet, onDayClickExpr) {
+      const firstDay = new Date(year, month, 1);
+      const startDow = firstDay.getDay(); // 0=Sun
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = todayISO();
+
+      const dows = ['日', '月', '火', '水', '木', '金', '土'];
+      let html = `<div class="grid grid-cols-7 gap-1 text-center mb-1">`;
+      dows.forEach((d, idx) => {
+        const c = idx === 0 ? 'text-rose-600' : idx === 6 ? 'text-blue-600' : 'text-muted';
+        html += `<div class="text-xs font-bold py-1 ${c}">${d}</div>`;
+      });
+      html += `</div><div class="grid grid-cols-7 gap-1 text-center">`;
+
+      for (let i = 0; i < startDow; i++) {
+        html += `<div class="h-11"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isLogged = activeDatesSet.has(iso);
+        const isToday = iso === today;
+
+        let cls = 'h-11 w-full rounded-full flex items-center justify-center text-base font-bold tabular-nums transition active:scale-95 ';
+        if (isLogged) {
+          cls += 'bg-nogi text-white shadow-sm';
+          if (isToday) cls += ' ring-2 ring-offset-2 ring-nogi-dark';
+        } else if (isToday) {
+          cls += 'border-2 border-nogi text-nogi bg-nogi-tint font-black';
+        } else {
+          cls += 'text-ink hover:bg-gray-100';
+        }
+        html += `<button onclick="${onDayClickExpr}('${iso}')" class="${cls}">${day}</button>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderHome(container) {
+      const loggedDates = getLoggedDatesSorted(true);
+      const loggedSet = new Set(loggedDates);
+      const stats7 = getPeriodStats(7);
+      const stats28 = getPeriodStats(28);
+      const totalVolKg = loggedDates.reduce((sum, d) => sum + calcWorkoutStats(db.workouts[d]).volume, 0);
+      const totalTon = (totalVolKg / 1000).toFixed(2);
+      const buckets = getWeeklyBuckets();
+      const maxBucket = Math.max(...buckets.map(b => b.vol), 100);
+
+      // プレビュー対象日（今日があれば今日、なければ最新の実施日）
+      const previewDate = db.workouts[todayISO()] && db.workouts[todayISO()].entries.length > 0
+        ? todayISO()
+        : (loggedDates[0] || todayISO());
+      const previewWorkout = getWorkout(previewDate);
+      const previewStats = calcWorkoutStats(previewWorkout);
+
+      container.innerHTML = `
+        <!-- カレンダーカード -->
+        <section class="bg-white rounded-3xl p-4 border border-nogi-border shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <button onclick="shiftHomeMonth(-1)" class="touch-btn w-11 h-11 rounded-2xl bg-nogi-tint text-nogi font-black text-xl flex items-center justify-center active:scale-95" aria-label="前月">‹</button>
+            <h2 class="text-xl font-black tracking-tight tabular-nums">${state.homeCalYear}年 ${state.homeCalMonth + 1}月</h2>
+            <button onclick="shiftHomeMonth(1)" class="touch-btn w-11 h-11 rounded-2xl bg-nogi-tint text-nogi font-black text-xl flex items-center justify-center active:scale-95" aria-label="翌月">›</button>
+          </div>
+          ${buildCalendarGrid(state.homeCalYear, state.homeCalMonth, loggedSet, 'jumpToDate')}
+          <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-muted">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-nogi inline-block"></span>実施日（タップでジャンプ）</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-nogi bg-nogi-tint inline-block"></span>今日</span>
+          </div>
+        </section>
+
+        <!-- 負荷量サマリーカード -->
+        <section class="grid grid-cols-3 gap-2">
+          <div class="bg-white rounded-2xl p-3 border border-nogi-border shadow-sm text-center">
+            <div class="text-[11px] font-bold text-muted mb-1">直近7日間</div>
+            <div class="text-xl font-black text-nogi tabular-nums leading-tight">${stats7.volumeTon}<span class="text-xs font-bold ml-0.5">t</span></div>
+            <div class="text-xs font-bold text-ink mt-1 tabular-nums">${stats7.days}日実施</div>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-nogi-border shadow-sm text-center">
+            <div class="text-[11px] font-bold text-muted mb-1">直近28日間</div>
+            <div class="text-xl font-black text-nogi tabular-nums leading-tight">${stats28.volumeTon}<span class="text-xs font-bold ml-0.5">t</span></div>
+            <div class="text-xs font-bold text-ink mt-1 tabular-nums">${stats28.days}日実施</div>
+          </div>
+          <div class="bg-nogi-tint rounded-2xl p-3 border border-nogi-border shadow-sm text-center">
+            <div class="text-[11px] font-bold text-nogi-dark mb-1">累計負荷量</div>
+            <div class="text-xl font-black text-nogi-dark tabular-nums leading-tight">${totalTon}<span class="text-xs font-bold ml-0.5">t</span></div>
+            <div class="text-xs font-bold text-nogi-dark mt-1 tabular-nums">計${loggedDates.length}日</div>
+          </div>
+        </section>
+
+        <!-- 週間ボリューム比較グラフ -->
+        <section class="bg-white rounded-3xl p-4 border border-nogi-border shadow-sm">
+          <h3 class="text-sm font-black text-ink mb-3">週間ボリューム比較 (今週 〜 5週前)</h3>
+          <div class="space-y-2.5">
+            ${buckets.map((b, i) => {
+              const pct = Math.max(2, Math.round((b.vol / maxBucket) * 100));
+              const ton = (b.vol / 1000).toFixed(2);
+              return `
+                <div class="flex items-center gap-2">
+                  <div class="w-12 text-xs font-bold ${i === 0 ? 'text-nogi' : 'text-muted'} shrink-0">${b.label}</div>
+                  <div class="flex-1 bg-nogi-tint rounded-full h-5 overflow-hidden">
+                    <div class="h-full rounded-full ${i === 0 ? 'bg-nogi' : 'bg-nogi-soft/65'}" style="width:${b.vol > 0 ? pct : 0}%"></div>
+                  </div>
+                  <div class="w-14 text-right text-xs font-black tabular-nums text-ink">${ton} t</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- 今日のトレーニング追加ボタン -->
+        <button onclick="jumpToDate('${todayISO()}')" class="touch-btn w-full bg-nogi hover:bg-nogi-dark text-white font-black text-lg py-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.99] transition">
+          <span class="text-2xl leading-none">＋</span> 今日のトレーニングを追加
+        </button>
+
+        <!-- 最新/本日のサマリープレビュー -->
+        <section class="bg-white rounded-3xl p-4 border border-nogi-border shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-xs font-bold text-nogi bg-nogi-tint px-2 py-0.5 rounded-full">最新記録</span>
+              <h3 class="text-lg font-black mt-1 tabular-nums">${previewDate} <span class="text-sm font-bold text-muted">(${formatRelativeJP(previewDate)})</span></h3>
+            </div>
+            <button onclick="jumpToDate('${previewDate}')" class="touch-btn px-4 py-2 rounded-xl bg-nogi-tint text-nogi font-black text-sm">
+              開く ›
+            </button>
+          </div>
+          ${previewWorkout && previewWorkout.entries.length > 0 ? `
+            <div class="text-xs font-bold text-muted mb-2 tabular-nums">
+              ${previewStats.exercises}種目 ／ ${previewStats.sets}セット ／ 合計 ${previewStats.volume.toLocaleString()} kg
+            </div>
+            <div class="space-y-2">
+              ${previewWorkout.entries.map(ent => {
+                const ex = getExercise(ent.exerciseId);
+                if (!ex) return '';
+                const maxRM = Math.max(0, ...ent.sets.map(s => calcRM(s.weight, s.reps)));
+                return `
+                  <div class="border border-gray-200 rounded-2xl p-3 bg-surface">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <div class="font-black text-base text-ink">${escapeHtml(ex.name)}</div>
+                      <div class="text-xs font-black text-nogi tabular-nums shrink-0">RM: ${maxRM > 0 ? maxRM.toFixed(1) + 'kg' : '-'}</div>
+                    </div>
+                    <div class="text-sm font-bold text-ink/80 tabular-nums space-y-0.5">
+                      ${ent.sets.slice(0, 4).map((s, idx) => `
+                        <div>${idx + 1}. <span class="text-base font-black text-ink">${s.weight !== '' ? displayWeight(s.weight, db.settings.unit) : '-'} ${db.settings.unit}</span> × ${s.reps !== '' ? s.reps + '回' : '-'}</div>
+                      `).join('')}
+                      ${ent.sets.length > 4 ? `<div class="text-xs text-muted">…他 ${ent.sets.length - 4} セット</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `<p class="text-sm text-muted font-bold py-4 text-center">まだトレーニング記録がありません。</p>`}
+        </section>
+      `;
+    }
+
+    function shiftHomeMonth(delta) {
+      let m = state.homeCalMonth + delta;
+      let y = state.homeCalYear;
+      if (m < 0) { m = 11; y -= 1; }
+      if (m > 11) { m = 0; y += 1; }
+      state.homeCalMonth = m;
+      state.homeCalYear = y;
+      render();
+    }
+
+    function shiftSelectedDate(delta) {
+      const d = parseISO(state.selectedDate);
+      d.setDate(d.getDate() + delta);
+      state.selectedDate = formatDateISO(d);
+      render();
+    }
+
+    function renderLinksBadges(ex, showDelete = false, small = true) {
+      const links = ex.links || [];
+      if (links.length === 0) return '';
+      return links.map(link => {
+        const isYt = link.type !== 'site';
+        const badgeCls = isYt
+          ? 'bg-rose-50 border-rose-200 text-rose-700'
+          : 'bg-blue-50 border-blue-200 text-blue-700';
+        const icon = isYt ? '▶' : '🌐';
+        const label = link.title || (isYt ? 'YouTube動画' : '参考サイト');
+        if (!showDelete) {
+          return `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 ${small ? 'py-1 text-xs' : 'py-1.5 text-sm'} rounded-lg border font-black ${badgeCls}">${icon} ${escapeHtml(label)}</a>`;
+        }
+        return `
+          <div class="flex items-center justify-between gap-2 border rounded-xl px-3 py-2 ${badgeCls}">
+            <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" class="text-sm font-black truncate flex-1">${icon} ${escapeHtml(label)}</a>
+            <button onclick="deleteExerciseLink('${ex.id}','${link.id}')" class="w-8 h-8 rounded-lg bg-white border border-current/20 flex items-center justify-center text-xs shrink-0" title="削除">🗑</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRecord(container) {
+      const w = getWorkout(state.selectedDate);
+      const stats = calcWorkoutStats(w);
+      const condObj = CONDITIONS.find(c => c.id === (w?.condition || 'normal')) || CONDITIONS[1];
+
+      container.innerHTML = `
+        <!-- 日付ナビゲーション -->
+        <section class="flex items-center justify-between bg-white rounded-2xl p-2 border border-nogi-border shadow-sm">
+          <button onclick="shiftSelectedDate(-1)" class="touch-btn w-12 h-12 rounded-xl bg-nogi-tint text-nogi font-black text-2xl flex items-center justify-center active:scale-95">‹</button>
+          <div class="text-center">
+            <div class="text-xl font-black tabular-nums text-ink">${state.selectedDate.replace(/-/g, '/')}</div>
+            <div class="text-xs font-bold text-nogi">${formatRelativeJP(state.selectedDate)}</div>
+          </div>
+          <button onclick="shiftSelectedDate(1)" class="touch-btn w-12 h-12 rounded-xl bg-nogi-tint text-nogi font-black text-2xl flex items-center justify-center active:scale-95">›</button>
+        </section>
+
+        <!-- サマリーバー -->
+        <section class="grid grid-cols-4 gap-2">
+          <div class="bg-nogi text-white rounded-2xl p-2.5 text-center shadow-sm">
+            <div class="text-[10px] font-bold opacity-90">種目数</div>
+            <div class="text-xl font-black tabular-nums">${stats.exercises}</div>
+          </div>
+          <div class="bg-nogi text-white rounded-2xl p-2.5 text-center shadow-sm">
+            <div class="text-[10px] font-bold opacity-90">セット数</div>
+            <div class="text-xl font-black tabular-nums">${stats.sets}</div>
+          </div>
+          <div class="bg-nogi text-white rounded-2xl p-2.5 text-center shadow-sm">
+            <div class="text-[10px] font-bold opacity-90">レップ数</div>
+            <div class="text-xl font-black tabular-nums">${stats.reps}</div>
+          </div>
+          <div class="bg-nogi-dark text-white rounded-2xl p-2.5 text-center shadow-sm">
+            <div class="text-[10px] font-bold opacity-90">負荷量(kg)</div>
+            <div class="text-lg font-black tabular-nums">${Math.round(stats.volume).toLocaleString()}</div>
+          </div>
+        </section>
+
+        <!-- 体調・ケガメモカード -->
+        <section class="bg-white rounded-2xl border border-nogi-border shadow-sm overflow-hidden">
+          <button onclick="toggleConditionCard()" class="touch-btn w-full px-4 py-3 flex items-center justify-between text-left bg-nogi-tint/60">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm font-black text-nogi-dark">体調・ケガメモ</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full border ${condObj.color}">${condObj.label}</span>
+              ${w?.injuryMemo ? `<span class="text-xs font-bold text-rose-700 truncate">⚠ 記録あり</span>` : ''}
+            </div>
+            <span class="text-nogi font-black">${state.conditionOpen ? '▲' : '▼'}</span>
+          </button>
+          ${state.conditionOpen ? `
+            <div class="p-3 space-y-3 border-t border-nogi-border">
+              <div>
+                <div class="text-xs font-bold text-muted mb-1.5">今日の体調・疲労度</div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${CONDITIONS.map(c => {
+                    const active = (w?.condition || 'normal') === c.id;
+                    return `<button onclick="updateWorkoutMeta('condition','${c.id}')" class="touch-btn rounded-xl text-xs font-black border transition ${active ? c.color + ' ring-2 ring-nogi' : 'bg-white text-muted border-gray-200'}">${c.label}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-rose-700 block mb-1">ケガ・痛みメモ（例：右肩の張りなど）</label>
+                <input type="text" value="${escapeHtml(w?.injuryMemo || '')}" onchange="updateWorkoutMeta('injuryMemo', this.value)" placeholder="違和感や痛みの部位・程度をメモ" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-surface text-base font-bold focus:outline-none focus:ring-2 focus:ring-nogi" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-muted block mb-1">その日の総合メモ</label>
+                <textarea rows="2" onchange="updateWorkoutMeta('dailyMemo', this.value)" placeholder="睡眠時間や全体の感想など" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-surface text-sm font-bold focus:outline-none focus:ring-2 focus:ring-nogi">${escapeHtml(w?.dailyMemo || '')}</textarea>
+              </div>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- 種目カード一覧 -->
+        <section class="space-y-3">
+          ${w && w.entries.length > 0 ? w.entries.map((ent, entIdx) => {
+            const ex = getExercise(ent.exerciseId);
+            if (!ex) return '';
+            return `
+              <article class="bg-white rounded-3xl border border-nogi-border shadow-sm overflow-hidden">
+                <!-- 種目ヘッダー -->
+                <div class="bg-nogi text-white px-4 py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">${escapeHtml(ex.part)}</span>
+                    <h3 class="text-lg font-black truncate mt-0.5">${escapeHtml(ex.name)}</h3>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="moveEntry(${entIdx}, -1)" ${entIdx === 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-white/20 font-black ${entIdx === 0 ? 'opacity-30' : 'active:scale-95'}" title="上へ">▲</button>
+                    <button onclick="moveEntry(${entIdx}, 1)" ${entIdx === w.entries.length - 1 ? 'disabled' : ''} class="w-9 h-9 rounded-xl bg-white/20 font-black ${entIdx === w.entries.length - 1 ? 'opacity-30' : 'active:scale-95'}" title="下へ">▼</button>
+                    <button onclick="deleteEntry('${ent.id}')" class="w-9 h-9 rounded-xl bg-rose-500/80 font-black text-sm active:scale-95" title="削除">🗑</button>
+                  </div>
+                </div>
+
+                <!-- 固定フォームメモ -->
+                ${ex.formMemo ? `
+                  <div class="mx-3 mt-2 p-2.5 rounded-xl bg-nogi-tint border border-nogi-border text-xs font-bold text-nogi-dark whitespace-pre-line">
+                    📌 ${escapeHtml(ex.formMemo)}
+                  </div>
+                ` : ''}
+
+                <!-- YouTube・参考サイトリンク -->
+                ${ex.links && ex.links.length > 0 ? `
+                  <div class="mx-3 mt-2 flex flex-wrap gap-1.5">
+                    ${renderLinksBadges(ex, false, true)}
+                  </div>
+                ` : ''}
+
+                <!-- 前回の記録 (Last Record) + ワンタップ転記 -->
+                ${(() => {
+                  const last = getLastUsedInfo(ex.id, state.selectedDate);
+                  if (!last) return '';
+                  return `
+                    <div class="mx-3 mt-2 p-2.5 rounded-xl bg-gray-100 border border-gray-300">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-black text-ink tabular-nums">Last Record: ${last.date.replace(/-/g, '/')}</span>
+                        <button onclick="copyLastRecordForEntry('${ent.id}')" class="touch-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-nogi text-white text-xs font-black shadow-sm active:scale-95">
+                          📋 前回を転記(メモ含)
+                        </button>
+                      </div>
+                      <div class="space-y-0.5 text-xs font-bold tabular-nums text-ink/90">
+                        ${last.sets.map((ls, i) => `
+                          <div class="truncate">${i + 1}. <span class="font-black">${ls.weight !== '' ? displayWeight(ls.weight, db.settings.unit) : '-'}${db.settings.unit}</span> × ${ls.reps !== '' ? ls.reps + '回' : '-'}${ls.memo ? ` <span class="text-muted">（${escapeHtml(ls.memo)}）</span>` : ''}</div>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `;
+                })()}
+
+                <!-- セットテーブル（大きく見やすい数値） -->
+                <div class="p-3">
+                  <div class="grid grid-cols-12 text-[11px] font-bold text-muted px-1 pb-1 border-b border-gray-200">
+                    <div class="col-span-2">Set</div>
+                    <div class="col-span-4">重さ (${db.settings.unit})</div>
+                    <div class="col-span-3">回数</div>
+                    <div class="col-span-3 text-right">推定RM</div>
+                  </div>
+                  <div class="divide-y divide-gray-100">
+                    ${ent.sets.map((s, sIdx) => {
+                      const rm = calcRM(s.weight, s.reps);
+                      return `
+                        <div class="py-2">
+                          <div class="grid grid-cols-12 items-center px-1">
+                            <div class="col-span-2 text-base font-black text-muted tabular-nums">${sIdx + 1}</div>
+                            <div class="col-span-4 text-2xl font-black text-ink tabular-nums tracking-tight">
+                              ${s.weight !== '' ? displayWeight(s.weight, db.settings.unit) : '-'}<span class="text-xs font-bold text-muted ml-0.5">${s.weight !== '' ? db.settings.unit : ''}</span>
+                            </div>
+                            <div class="col-span-3 text-2xl font-black text-ink tabular-nums">
+                              ${s.reps !== '' ? s.reps : '-'}<span class="text-xs font-bold text-muted ml-0.5">${s.reps !== '' ? '回' : ''}</span>
+                            </div>
+                            <div class="col-span-3 text-right text-sm font-black text-nogi tabular-nums">
+                              ${rm > 0 ? rm.toFixed(1) + 'kg' : '-'}
+                            </div>
+                          </div>
+                          ${s.memo ? `<div class="pl-8 pr-1 mt-0.5 text-xs font-bold text-muted">💬 ${escapeHtml(s.memo)}</div>` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <!-- 種目別入力モードを開くボタン -->
+                  <button onclick="openFocusInput('${ent.id}')" class="touch-btn w-full mt-2 bg-nogi-tint hover:bg-nogi-border/60 text-nogi-dark font-black text-base py-3 rounded-2xl border border-nogi-border flex items-center justify-center gap-2 active:scale-[0.99]">
+                    ✎ この種目を入力・編集（タイマー付）
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('') : `
+            <div class="bg-white rounded-3xl p-8 border border-dashed border-nogi-border text-center">
+              <p class="text-base font-bold text-muted mb-3">この日のトレーニング記録はまだありません</p>
+              <p class="text-xs font-bold text-muted">下のボタンから種目を追加してください</p>
+            </div>
+          `}
+        </section>
+
+        <!-- 種目を追加ボタン -->
+        <button onclick="openExercisePickerModal()" class="touch-btn w-full bg-nogi hover:bg-nogi-dark text-white font-black text-lg py-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.99]">
+          <span class="text-2xl leading-none">＋</span> 種目を追加
+        </button>
+      `;
+    }
+
+    function toggleConditionCard() {
+      state.conditionOpen = !state.conditionOpen;
+      render();
+    }
+
+    function updateWorkoutMeta(key, value) {
+      const w = ensureWorkout(state.selectedDate);
+      w[key] = value;
+      saveDB();
+      if (key === 'condition') render();
+    }
+
+    function moveEntry(idx, delta) {
+      const w = getWorkout(state.selectedDate);
+      if (!w) return;
+      const target = idx + delta;
+      if (target < 0 || target >= w.entries.length) return;
+      const tmp = w.entries[idx];
+      w.entries[idx] = w.entries[target];
+      w.entries[target] = tmp;
+      saveDB();
+      render();
+    }
+
+    function deleteEntry(entryId) {
+      const w = getWorkout(state.selectedDate);
+      if (!w) return;
+      w.entries = w.entries.filter(e => e.id !== entryId);
+      if (w.entries.length === 0 && !w.injuryMemo && !w.dailyMemo) {
+        delete db.workouts[state.selectedDate];
+      }
+      saveDB();
+      showToast('種目を削除しました');
+      render();
+    }
+
+    function addExerciseToCurrentDay(exerciseId) {
+      const w = ensureWorkout(state.selectedDate);
+      const newEntry = {
+        id: uid('ent'),
+        exerciseId,
+        sets: [
+          { id: uid('s'), weight: '', reps: '', done: false, memo: '' }
+        ]
+      };
+      w.entries.push(newEntry);
+      saveDB();
+      closeModal();
+      state.activeTab = 'record';
+      render();
+      openFocusInput(newEntry.id);
+    }
+
+    /*************************************************************************
+     * 7. 種目別コンパクト入力画面 (Focused Exercise Input + Timer)
+     *************************************************************************/
+    function openFocusInput(entryId) {
+      state.focusEntryId = entryId;
+      state.timerSec = db.settings.defaultTimerSec || 60;
+      if (!state.timerRunning) state.timerRemain = state.timerSec;
+      document.getElementById('focusInputRoot').classList.remove('hidden');
+      renderFocusInput();
+    }
+
+    function closeFocusInput() {
+      state.focusEntryId = null;
+      stopTimer();
+      document.getElementById('focusInputRoot').classList.add('hidden');
+      render();
+    }
+
+    function playTimerDoneBeep() {
+      try {
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function startTimer() {
+      if (state.timerRunning) {
+        stopTimer();
+        renderFocusInput();
+        return;
+      }
+      if (state.timerRemain <= 0) state.timerRemain = state.timerSec;
+      state.timerRunning = true;
+      state.timerInterval = setInterval(() => {
+        state.timerRemain -= 1;
+        if (state.timerRemain <= 0) {
+          state.timerRemain = 0;
+          stopTimer();
+          playTimerDoneBeep();
+          showToast('インターバル終了！', 'success');
+        }
+        const disp = document.getElementById('timerDisplay');
+        if (disp) disp.textContent = `${state.timerRemain}`;
+        const btn = document.getElementById('timerStartBtn');
+        if (btn && !state.timerRunning) {
+          btn.textContent = 'START';
+          btn.classList.remove('bg-amber-600');
+          btn.classList.add('bg-nogi');
+        }
+      }, 1000);
+      renderFocusInput();
+    }
+
+    function stopTimer() {
+      state.timerRunning = false;
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function resetTimer() {
+      stopTimer();
+      state.timerRemain = state.timerSec;
+      renderFocusInput();
+    }
+
+    function updateTimerSec(val) {
+      const n = Math.max(5, Math.min(600, parseInt(val, 10) || 60));
+      state.timerSec = n;
+      db.settings.defaultTimerSec = n;
+      saveDB();
+      if (!state.timerRunning) state.timerRemain = n;
+      renderFocusInput();
+    }
+
+    function toggleUnit() {
+      db.settings.unit = db.settings.unit === 'kg' ? 'lbs' : 'kg';
+      saveDB();
+      renderFocusInput();
+    }
+
+    function renderFocusInput() {
+      const w = getWorkout(state.selectedDate);
+      const ent = w?.entries.find(e => e.id === state.focusEntryId);
+      if (!ent) return closeFocusInput();
+      const ex = getExercise(ent.exerciseId);
+      if (!ex) return closeFocusInput();
+
+      const last = getLastUsedInfo(ex.id, state.selectedDate);
+      const unit = db.settings.unit;
+      const root = document.getElementById('focusInputContent');
+
+      root.innerHTML = `
+        <!-- 上部ヘッダー -->
+        <header class="sticky top-0 z-20 bg-nogi text-white px-3 py-2.5 flex items-center justify-between gap-2 shadow-md">
+          <button onclick="closeFocusInput()" class="touch-btn px-3.5 rounded-xl bg-white/20 text-white font-black text-sm">‹ 戻る</button>
+          <h2 class="text-base font-black truncate text-center flex-1">${escapeHtml(ex.name)}</h2>
+          <button onclick="toggleUnit()" class="touch-btn px-3 rounded-xl bg-white text-nogi font-black text-xs tabular-nums">
+            ${unit === 'kg' ? 'kg / <span class="opacity-40">lbs</span>' : '<span class="opacity-40">kg</span> / lbs'}
+          </button>
+        </header>
+
+        <div class="p-3 space-y-3">
+          <!-- インターバルタイマー -->
+          <section class="bg-white rounded-2xl p-2.5 border border-nogi-border shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-lg">⏱</span>
+                <input type="number" value="${state.timerSec}" onchange="updateTimerSec(this.value)" class="w-16 text-center text-lg font-black tabular-nums bg-nogi-tint text-nogi-dark rounded-xl py-1 border border-nogi-border" />
+                <span class="text-xs font-bold text-muted">秒</span>
+              </div>
+              <div id="timerDisplay" class="text-3xl font-black tabular-nums text-nogi min-w-[3.2rem] text-center">${state.timerRemain}</div>
+              <div class="flex items-center gap-1.5">
+                <button id="timerStartBtn" onclick="startTimer()" class="touch-btn px-4 rounded-xl text-white font-black text-sm ${state.timerRunning ? 'bg-amber-600' : 'bg-nogi'}">${state.timerRunning ? 'STOP' : 'START'}</button>
+                <button onclick="resetTimer()" class="touch-btn px-2.5 rounded-xl bg-gray-200 text-ink font-black text-xs">↺</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${[30, 60, 90, 120].map(sec => `
+                <button onclick="updateTimerSec(${sec})" class="py-1 rounded-lg text-xs font-black tabular-nums border ${state.timerSec === sec ? 'bg-nogi text-white border-nogi' : 'bg-nogi-tint text-nogi-dark border-nogi-border'}">${sec}秒</button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Last Record (前回記録) + ワンタップコピー -->
+          <section class="bg-gray-100 rounded-2xl p-3 border border-gray-300">
+            <div class="flex items-center justify-between mb-1.5">
+              <div class="text-xs font-black text-ink">Last Record: ${last ? last.date.replace(/-/g, '/') : '記録なし'}</div>
+              ${last ? `
+                <button onclick="copyLastRecord()" class="touch-btn px-3 py-1.5 rounded-xl bg-nogi text-white text-xs font-black shadow-sm active:scale-95">
+                  📋 前回を転記(メモ含)
+                </button>
+              ` : ''}
+            </div>
+            ${last ? `
+              <div class="space-y-0.5 text-sm font-bold tabular-nums text-ink/90">
+                ${last.sets.map((s, idx) => `
+                  <div class="truncate">${idx + 1}. <span class="font-black">${s.weight !== '' ? displayWeight(s.weight, unit) : '-'}${unit}</span> × ${s.reps !== '' ? s.reps + '回' : '-'}${s.memo ? ` <span class="text-xs text-muted">（${escapeHtml(s.memo)}）</span>` : ''}</div>
+                `).join('')}
+              </div>
+            ` : `<div class="text-xs font-bold text-muted">この種目の過去記録はまだありません</div>`}
+          </section>
+
+          <!-- 固定フォーム・セッティングメモ（ここで編集してマスタ保存） -->
+          <section class="bg-nogi-tint rounded-2xl p-3 border border-nogi-border">
+            <div class="text-xs font-black text-nogi-dark mb-1">📌 フォーム・セッティングメモ（種目固定・自動保存）</div>
+            <textarea rows="2" onchange="updateExerciseFormMemo('${ex.id}', this.value)" placeholder="椅子の高さ・バーの重さ・意識することなど" class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-nogi-border text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-nogi">${escapeHtml(ex.formMemo || '')}</textarea>
+          </section>
+
+          <!-- セット入力一覧（コンパクト・高視認性） -->
+          <section class="bg-white rounded-2xl border border-nogi-border shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 text-[11px] font-bold text-muted bg-gray-50 px-2.5 py-1.5 border-b border-gray-200">
+              <div class="col-span-1">#</div>
+              <div class="col-span-4 text-center">重さ (${unit})</div>
+              <div class="col-span-3 text-center">回数</div>
+              <div class="col-span-2 text-right">RM</div>
+              <div class="col-span-2 text-right">完了</div>
+            </div>
+            <div class="divide-y divide-gray-200">
+              ${ent.sets.map((s, idx) => {
+                const displayVal = s.weight !== '' ? (unit === 'lbs' ? (Number(s.weight) * KG_TO_LBS).toFixed(1) : s.weight) : '';
+                const rm = calcRM(s.weight, s.reps);
+                return `
+                  <div class="p-2 ${s.done ? 'bg-nogi-tint/35' : ''}">
+                    <div class="grid grid-cols-12 items-center gap-1">
+                      <div class="col-span-1 text-base font-black text-muted tabular-nums">${idx + 1}</div>
+                      <div class="col-span-4">
+                        <input type="number" step="0.5" inputmode="decimal" value="${displayVal}" placeholder="0.0" onchange="updateSetField('${ent.id}','${s.id}','weight', this.value)" class="w-full text-center text-2xl font-black tabular-nums py-1.5 rounded-xl border border-gray-300 bg-white text-ink focus:outline-none focus:ring-2 focus:ring-nogi" />
+                      </div>
+                      <div class="col-span-3">
+                        <input type="number" step="1" inputmode="numeric" value="${s.reps !== '' ? s.reps : ''}" placeholder="0" onchange="updateSetField('${ent.id}','${s.id}','reps', this.value)" class="w-full text-center text-2xl font-black tabular-nums py-1.5 rounded-xl border border-gray-300 bg-white text-ink focus:outline-none focus:ring-2 focus:ring-nogi" />
+                      </div>
+                      <div class="col-span-2 text-right text-xs font-black text-nogi tabular-nums">
+                        ${rm > 0 ? rm.toFixed(1) : '-'}
+                      </div>
+                      <div class="col-span-2 flex justify-end">
+                        <button onclick="toggleSetDone('${ent.id}','${s.id}')" class="w-11 h-11 rounded-xl font-black text-lg flex items-center justify-center border transition ${s.done ? 'bg-nogi text-white border-nogi' : 'bg-white text-muted border-gray-300'}">${s.done ? '✓' : '○'}</button>
+                      </div>
+                    </div>
+                    <div class="mt-1.5 flex items-center gap-1.5 pl-6">
+                      <input type="text" value="${escapeHtml(s.memo || '')}" onchange="updateSetField('${ent.id}','${s.id}','memo', this.value)" placeholder="このセットのメモ（任意）" class="flex-1 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-gray-50 text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-nogi" />
+                      <button onclick="deleteSet('${ent.id}','${s.id}')" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-black flex items-center justify-center shrink-0" title="セット削除">🗑</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="p-2 bg-gray-50 border-t border-gray-200">
+              <button onclick="addSet('${ent.id}')" class="touch-btn w-full py-2.5 rounded-xl bg-nogi-tint text-nogi-dark font-black text-sm border border-nogi-border">＋ セットを追加</button>
+            </div>
+          </section>
+
+          <!-- YouTube・参考サイトリンク管理（複数追加・削除可能） -->
+          <section class="bg-white rounded-2xl p-3 border border-nogi-border shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-xs font-black text-ink">▶/🌐 YouTube・参考サイトリンク</div>
+              <button onclick="openAddLinkModal('${ex.id}')" class="touch-btn px-3 py-1 rounded-xl bg-nogi-tint text-nogi border border-nogi-border text-xs font-black">＋ リンク追加</button>
+            </div>
+            ${ex.links && ex.links.length > 0 ? `
+              <div class="space-y-1.5">
+                ${renderLinksBadges(ex, true, false)}
+              </div>
+            ` : `<div class="text-xs font-bold text-muted">まだリンクがありません。「＋ リンク追加」からYouTubeやWeb記事を登録できます。</div>`}
+          </section>
+        </div>
+      `;
+    }
+
+    function updateExerciseFormMemo(exId, val) {
+      const ex = getExercise(exId);
+      if (!ex) return;
+      ex.formMemo = val;
+      saveDB();
+      showToast('フォームメモを保存しました');
+    }
+
+    function copyLastRecordForEntry(entryId) {
+      const w = getWorkout(state.selectedDate);
+      const ent = w?.entries.find(e => e.id === entryId);
+      if (!ent) return;
+      const last = getLastUsedInfo(ent.exerciseId, state.selectedDate);
+      if (!last) return;
+      ent.sets = last.sets.map(s => ({
+        id: uid('s'),
+        weight: s.weight,
+        reps: s.reps,
+        done: false,
+        memo: s.memo || ''
+      }));
+      saveDB();
+      showToast('前回の重さ・回数・メモを転記しました', 'success');
+      if (state.focusEntryId === entryId) renderFocusInput();
+      else render();
+    }
+
+    function copyLastRecord() {
+      copyLastRecordForEntry(state.focusEntryId);
+    }
+
+    function updateSetField(entryId, setId, field, value) {
+      const w = getWorkout(state.selectedDate);
+      const ent = w?.entries.find(e => e.id === entryId);
+      const s = ent?.sets.find(item => item.id === setId);
+      if (!s) return;
+      if (field === 'weight') {
+        if (value === '') {
+          s.weight = '';
+        } else {
+          const num = parseFloat(value);
+          s.weight = isNaN(num) ? '' : (db.settings.unit === 'lbs' ? Math.round((num / KG_TO_LBS) * 100) / 100 : num);
+        }
+      } else if (field === 'reps') {
+        s.reps = value === '' ? '' : parseInt(value, 10);
+      } else {
+        s.memo = value;
+      }
+      saveDB();
+      renderFocusInput();
+    }
+
+    function toggleSetDone(entryId, setId) {
+      const w = getWorkout(state.selectedDate);
+      const ent = w?.entries.find(e => e.id === entryId);
+      const s = ent?.sets.find(item => item.id === setId);
+      if (!s) return;
+      s.done = !s.done;
+      saveDB();
+      renderFocusInput();
+    }
+
+    function addSet(entryId) {
+      const w = getWorkout(state.selectedDate);
+      const ent = w?.entries.find(e => e.id === entryId);
+      if (!ent) return;
+      const prev = ent.sets[ent.sets.length - 1];
+      const last = getLastUsedInfo(ent.exerciseId, state.selectedDate);
+      const nextIdx = ent.sets.length;
+      const lastSameSet = last && last.sets[nextIdx] ? last.sets[nextIdx] : null;
+      ent.sets.push({
+        id: uid('s'),
+        weight: prev ? prev.weight : (lastSameSet ? lastSameSet.weight : ''),
+        reps: prev ? prev.reps : (lastSameSet ? lastSameSet.reps : ''),
+        done: false,
+        memo: (lastSameSet && lastSameSet.memo) ? lastSameSet.memo : (prev ? prev.memo : '')
+      });
+      saveDB();
+      renderFocusInput();
+    }
+
+    function deleteSet(entryId, setId) {
+      const w = getWorkout(state.selectedDate);
+      const ent = w?.entries.find(e => e.id === entryId);
+      if (!ent) return;
+      ent.sets = ent.sets.filter(s => s.id !== setId);
+      saveDB();
+      renderFocusInput();
+    }
+
+    function openAddLinkModal(exId) {
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-ink">YouTube / サイトリンクを追加</h3>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-gray-100 font-black">×</button>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-bold text-muted block mb-1">リンク種別</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 font-black text-sm cursor-pointer">
+                  <input type="radio" name="linkType" value="youtube" checked class="accent-rose-600" /> ▶ YouTube
+                </label>
+                <label class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 font-black text-sm cursor-pointer">
+                  <input type="radio" name="linkType" value="site" class="accent-blue-600" /> 🌐 サイト
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-muted block mb-1">タイトル（任意）</label>
+              <input id="linkTitleInput" type="text" placeholder="例：肘の角度の解説 / 参考記事" class="w-full px-3 py-3 rounded-xl border border-gray-300 bg-white text-base font-bold" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-muted block mb-1">URL</label>
+              <input id="linkUrlInput" type="url" placeholder="https://..." class="w-full px-3 py-3 rounded-xl border border-gray-300 bg-white text-base font-bold" />
+            </div>
+          </div>
+          <button onclick="saveNewExerciseLink('${exId}')" class="touch-btn w-full bg-nogi text-white font-black text-base py-3.5 rounded-2xl shadow">追加する</button>
+        </div>
+      `);
+    }
+
+    function saveNewExerciseLink(exId) {
+      const ex = getExercise(exId);
+      if (!ex) return;
+      const type = document.querySelector('input[name="linkType"]:checked')?.value || 'youtube';
+      const title = document.getElementById('linkTitleInput').value.trim();
+      const url = document.getElementById('linkUrlInput').value.trim();
+      if (!url) {
+        showToast('URLを入力してください', 'error');
+        return;
+      }
+      if (!Array.isArray(ex.links)) ex.links = [];
+      ex.links.push({
+        id: uid('lnk'),
+        type,
+        title: title || (type === 'youtube' ? 'YouTube動画' : '参考サイト'),
+        url
+      });
+      saveDB();
+      closeModal();
+      showToast('リンクを追加しました', 'success');
+      if (state.focusEntryId) renderFocusInput();
+      else render();
+    }
+
+    function deleteExerciseLink(exId, linkId) {
+      const ex = getExercise(exId);
+      if (!ex) return;
+      ex.links = (ex.links || []).filter(l => l.id !== linkId);
+      saveDB();
+      showToast('リンクを削除しました');
+      if (state.focusEntryId) renderFocusInput();
+      else render();
+    }
+
+    /*************************************************************************
+     * 8. タブ3: 種目 (Exercise Master & Selection)
+     *************************************************************************/
+    function moveExerciseInPart(exId, delta) {
+      const ex = getExercise(exId);
+      if (!ex) return;
+      const partIndices = [];
+      db.exercises.forEach((item, idx) => {
+        if (item.part === ex.part) partIndices.push(idx);
+      });
+      const currentGlobalIdx = db.exercises.findIndex(item => item.id === exId);
+      const posInPart = partIndices.indexOf(currentGlobalIdx);
+      const targetPos = posInPart + delta;
+      if (targetPos < 0 || targetPos >= partIndices.length) return;
+      const targetGlobalIdx = partIndices[targetPos];
+      const tmp = db.exercises[currentGlobalIdx];
+      db.exercises[currentGlobalIdx] = db.exercises[targetGlobalIdx];
+      db.exercises[targetGlobalIdx] = tmp;
+      saveDB();
+      render();
+    }
+
+    function renderExercises(container) {
+      const unit = db.settings.unit;
+      let html = `
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-black text-ink">登録種目一覧</h2>
+          <button onclick="openExerciseEditModal()" class="touch-btn px-4 py-2 rounded-xl bg-nogi text-white font-black text-sm shadow">＋ 種目を追加</button>
+        </div>
+      `;
+
+      BODY_PARTS.forEach(part => {
+        const list = db.exercises.filter(e => e.part === part);
+        if (list.length === 0) return;
+        const lastPartDate = getLastTrainedDateForPart(part);
+        html += `
+          <section class="bg-white rounded-3xl border border-nogi-border shadow-sm overflow-hidden">
+            <div class="bg-nogi text-white px-4 py-2.5 flex items-center justify-between">
+              <span class="text-base font-black">${part}</span>
+              <span class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full">
+                ${lastPartDate ? formatRelativeJP(lastPartDate) : '未実施'}
+              </span>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${list.map((ex, idx) => {
+                const last = getLastUsedInfo(ex.id);
+                const wText = last && last.maxWeight ? `${displayWeight(last.maxWeight, unit)} ${unit}` : '-';
+                const isFirst = idx === 0;
+                const isLast = idx === list.length - 1;
+                return `
+                  <div class="px-3 py-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <!-- ▲▼ 並べ替えボタン -->
+                      <div class="flex flex-col gap-1 shrink-0">
+                        <button onclick="moveExerciseInPart('${ex.id}', -1)" ${isFirst ? 'disabled' : ''} class="w-8 h-7 rounded-lg bg-nogi-tint text-nogi font-black text-xs flex items-center justify-center ${isFirst ? 'opacity-25 cursor-not-allowed' : 'active:scale-95'}" title="上へ">▲</button>
+                        <button onclick="moveExerciseInPart('${ex.id}', 1)" ${isLast ? 'disabled' : ''} class="w-8 h-7 rounded-lg bg-nogi-tint text-nogi font-black text-xs flex items-center justify-center ${isLast ? 'opacity-25 cursor-not-allowed' : 'active:scale-95'}" title="下へ">▼</button>
+                      </div>
+                      <div class="min-w-0 flex-1" onclick="openExerciseEditModal('${ex.id}')">
+                        <div class="text-base font-black text-ink truncate">${escapeHtml(ex.name)}</div>
+                        ${ex.formMemo ? `<div class="text-xs font-bold text-muted truncate mt-0.5">${escapeHtml(ex.formMemo)}</div>` : ''}
+                      </div>
+                      <div class="text-right shrink-0 flex items-center gap-1.5">
+                        <div>
+                          <div class="text-[10px] font-bold text-muted leading-none">前回</div>
+                          <div class="text-lg font-black text-nogi tabular-nums">${wText}</div>
+                        </div>
+                        <button onclick="openExerciseEditModal('${ex.id}')" class="w-9 h-9 rounded-xl bg-nogi-tint text-nogi font-black text-sm" title="編集">✎</button>
+                      </div>
+                    </div>
+                    <!-- リンク一覧 & 追加ボタン -->
+                    <div class="pl-10 flex flex-wrap items-center gap-1.5">
+                      ${renderLinksBadges(ex, false, true)}
+                      <button onclick="openAddLinkModal('${ex.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 border border-gray-300 text-ink text-xs font-black">＋ YouTube/サイト</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openExercisePickerModal() {
+      const unit = db.settings.unit;
+      let html = `
+        <div class="p-4 space-y-3">
+          <div class="flex items-center justify-between sticky top-0 bg-surface py-1 z-10">
+            <h3 class="text-lg font-black text-ink">種目を選択して追加</h3>
+            <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-gray-200 font-black text-lg">×</button>
+          </div>
+      `;
+      BODY_PARTS.forEach(part => {
+        const list = db.exercises.filter(e => e.part === part);
+        if (list.length === 0) return;
+        const lastPartDate = getLastTrainedDateForPart(part);
+        html += `
+          <div class="bg-white rounded-2xl border border-nogi-border overflow-hidden">
+            <div class="bg-nogi text-white px-3 py-2 flex items-center justify-between text-sm font-black">
+              <span>${part}</span>
+              <span class="text-xs opacity-90">${lastPartDate ? formatRelativeJP(lastPartDate) : '未実施'}</span>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${list.map(ex => {
+                const last = getLastUsedInfo(ex.id);
+                const wText = last && last.maxWeight ? `${displayWeight(last.maxWeight, unit)} ${unit}` : '-';
+                return `
+                  <button onclick="addExerciseToCurrentDay('${ex.id}')" class="touch-btn w-full px-3 py-3 flex items-center justify-between text-left hover:bg-nogi-tint/40">
+                    <span class="text-base font-black text-ink pr-2">${escapeHtml(ex.name)}</span>
+                    <span class="text-lg font-black text-nogi tabular-nums shrink-0">${wText}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+      html += `
+          <button onclick="closeModal(); openExerciseEditModal();" class="touch-btn w-full py-3 rounded-2xl bg-nogi-tint text-nogi font-black text-sm border border-nogi-border">＋ 新しい種目をマスタ登録</button>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    function openExerciseEditModal(exId = null) {
+      const ex = exId ? getExercise(exId) : { id: null, part: '胸', name: '', formMemo: '', links: [] };
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-ink">${ex.id ? '種目を編集' : '新しい種目を追加'}</h3>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-gray-100 font-black">×</button>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-bold text-muted block mb-1">部位</label>
+              <select id="exPartInput" class="w-full px-3 py-3 rounded-xl border border-gray-300 bg-white text-base font-bold">
+                ${BODY_PARTS.map(p => `<option value="${p}" ${ex.part === p ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-muted block mb-1">種目名</label>
+              <input id="exNameInput" type="text" value="${escapeHtml(ex.name)}" placeholder="例：ダンベルプレス" class="w-full px-3 py-3 rounded-xl border border-gray-300 bg-white text-base font-bold" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-nogi-dark block mb-1">フォーム・セッティング固定メモ</label>
+              <textarea id="exMemoInput" rows="3" placeholder="椅子の高さ、グリップ幅、意識すること等" class="w-full px-3 py-2.5 rounded-xl border border-nogi-border bg-nogi-tint/40 text-sm font-bold">${escapeHtml(ex.formMemo || '')}</textarea>
+            </div>
+            ${ex.id ? `
+              <div class="pt-1 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold text-ink">登録済み YouTube・参考サイト</label>
+                  <button onclick="closeModal(); openAddLinkModal('${ex.id}');" class="px-2.5 py-1 rounded-lg bg-nogi-tint text-nogi border border-nogi-border text-xs font-black">＋ 追加</button>
+                </div>
+                ${(ex.links && ex.links.length > 0) ? `<div class="space-y-1.5">${renderLinksBadges(ex, true, false)}</div>` : `<div class="text-xs font-bold text-muted">リンクはまだありません</div>`}
+              </div>
+            ` : ''}
+          </div>
+          <div class="flex gap-2">
+            ${ex.id ? `<button onclick="deleteExercise('${ex.id}')" class="touch-btn px-4 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-black text-sm">削除</button>` : ''}
+            <button onclick="saveExerciseMaster('${ex.id || ''}')" class="touch-btn flex-1 bg-nogi text-white font-black text-base py-3.5 rounded-2xl shadow">保存する</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveExerciseMaster(exId) {
+      const part = document.getElementById('exPartInput').value;
+      const name = document.getElementById('exNameInput').value.trim();
+      const formMemo = document.getElementById('exMemoInput').value.trim();
+      if (!name) {
+        showToast('種目名を入力してください', 'error');
+        return;
+      }
+      if (exId) {
+        const ex = getExercise(exId);
+        if (ex) {
+          ex.part = part;
+          ex.name = name;
+          ex.formMemo = formMemo;
+        }
+        showToast('種目を更新しました', 'success');
+      } else {
+        db.exercises.push({ id: uid('ex'), part, name, formMemo, links: [] });
+        showToast('種目を追加しました', 'success');
+      }
+      saveDB();
+      closeModal();
+      render();
+    }
+
+    function deleteExercise(exId) {
+      db.exercises = db.exercises.filter(e => e.id !== exId);
+      saveDB();
+      closeModal();
+      showToast('種目を削除しました');
+      render();
+    }
+
+    /*************************************************************************
+     * 9. タブ4: 履歴/分析 & バックアップ (Googleドライブ用)
+     *************************************************************************/
+    function renderHistory(container) {
+      const parts = ['ALL', ...BODY_PARTS];
+      const filteredDates = getLoggedDatesSorted(true).filter(d => {
+        if (state.historyPart === 'ALL') return true;
+        const w = db.workouts[d];
+        return (w.entries || []).some(ent => {
+          const ex = getExercise(ent.exerciseId);
+          return ex && ex.part === state.historyPart;
+        });
+      });
+      const filteredSet = new Set(filteredDates);
+
+      container.innerHTML = `
+        <!-- 部位フィルター -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${parts.map(p => {
+            const active = state.historyPart === p;
+            return `<button onclick="setHistoryPart('${p}')" class="touch-btn px-4 py-2 rounded-full text-sm font-black shrink-0 border transition ${active ? 'bg-nogi text-white border-nogi' : 'bg-white text-muted border-gray-200'}">${p}</button>`;
+          }).join('')}
+        </div>
+
+        <!-- カレンダー / グラフ 切替 -->
+        <div class="bg-gray-200 p-1 rounded-2xl grid grid-cols-2">
+          <button onclick="setHistoryView('calendar')" class="touch-btn rounded-xl text-sm font-black transition ${state.historyView === 'calendar' ? 'bg-white text-nogi shadow' : 'text-muted'}">カレンダー</button>
+          <button onclick="setHistoryView('graph')" class="touch-btn rounded-xl text-sm font-black transition ${state.historyView === 'graph' ? 'bg-white text-nogi shadow' : 'text-muted'}">グラフ推移</button>
+        </div>
+
+        ${state.historyView === 'calendar' ? `
+          <section class="bg-white rounded-3xl p-4 border border-nogi-border shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <button onclick="shiftHistoryMonth(-1)" class="touch-btn w-11 h-11 rounded-2xl bg-nogi-tint text-nogi font-black text-xl">‹</button>
+              <h3 class="text-lg font-black tabular-nums">${state.historyCalYear}年 ${state.historyCalMonth + 1}月</h3>
+              <button onclick="shiftHistoryMonth(1)" class="touch-btn w-11 h-11 rounded-2xl bg-nogi-tint text-nogi font-black text-xl">›</button>
+            </div>
+            ${buildCalendarGrid(state.historyCalYear, state.historyCalMonth, filteredSet, 'jumpToDate')}
+            <div class="mt-3 text-xs font-bold text-muted text-center">実施日をタップするとその日の記録へ移動します</div>
+          </section>
+        ` : renderHistoryGraphHTML()}
+
+        <!-- データ管理・Googleドライブ用バックアップ -->
+        <section class="bg-white rounded-3xl p-4 border border-nogi-border shadow-sm space-y-3">
+          <h3 class="text-base font-black text-nogi-dark">☁ データ管理・バックアップ</h3>
+          <p class="text-xs font-bold text-muted leading-relaxed">
+            データはスマホ内に自動保存されています。定期的にJSONを書き出してGoogleドライブ等に保存しておくと安心です。
+          </p>
+          <div class="grid grid-cols-1 gap-2">
+            <button onclick="exportFullJSON()" class="touch-btn w-full bg-nogi text-white font-black text-sm py-3 rounded-2xl shadow-sm">
+              ↓ バックアップ書き出し (JSON)
+            </button>
+            <button onclick="exportCSV()" class="touch-btn w-full bg-nogi-tint text-nogi-dark border border-nogi-border font-black text-sm py-3 rounded-2xl">
+              ↓ Excel分析用書き出し (CSV)
+            </button>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="document.getElementById('jsonFullImportInput').click()" class="touch-btn bg-white border border-gray-300 text-ink font-black text-xs py-3 rounded-2xl">
+                ↑ フル復元 (JSON)
+              </button>
+              <button onclick="document.getElementById('jsonMonthImportInput').click()" class="touch-btn bg-amber-50 border border-amber-300 text-amber-900 font-black text-xs py-3 rounded-2xl">
+                ↑ 直近1か月だけ復元
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function setHistoryPart(p) {
+      state.historyPart = p;
+      render();
+    }
+
+    function setHistoryView(v) {
+      state.historyView = v;
+      render();
+    }
+
+    function shiftHistoryMonth(delta) {
+      let m = state.historyCalMonth + delta;
+      let y = state.historyCalYear;
+      if (m < 0) { m = 11; y -= 1; }
+      if (m > 11) { m = 0; y += 1; }
+      state.historyCalMonth = m;
+      state.historyCalYear = y;
+      render();
+    }
+
+    function renderHistoryGraphHTML() {
+      const exList = state.historyPart === 'ALL' ? db.exercises : db.exercises.filter(e => e.part === state.historyPart);
+      if (exList.length === 0) return `<div class="bg-white rounded-3xl p-6 text-center text-muted font-bold">該当種目がありません</div>`;
+      if (!exList.some(e => e.id === state.historyGraphExId)) state.historyGraphExId = exList[0].id;
+
+      const points = [];
+      getLoggedDatesSorted(false).forEach(d => {
+        const w = db.workouts[d];
+        const ent = (w.entries || []).find(e => e.exerciseId === state.historyGraphExId);
+        if (ent && ent.sets.length > 0) {
+          const maxRM = Math.max(0, ...ent.sets.map(s => calcRM(s.weight, s.reps)));
+          if (maxRM > 0) points.push({ date: d, rm: maxRM });
+        }
+      });
+
+      let chartSVG = `<div class="text-sm font-bold text-muted py-8 text-center">この種目の推移データがまだありません</div>`;
+      if (points.length >= 1) {
+        const w = 320, h = 150, pad = 26;
+        const maxVal = Math.max(...points.map(p => p.rm)) * 1.1;
+        const minVal = Math.max(0, Math.min(...points.map(p => p.rm)) * 0.9);
+        const span = Math.max(1, maxVal - minVal);
+        const coords = points.map((p, i) => {
+          const x = points.length === 1 ? w / 2 : pad + (i / (points.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((p.rm - minVal) / span) * (h - pad * 2);
+          return { x, y, ...p };
+        });
+        const polyline = coords.map(c => `${c.x},${c.y}`).join(' ');
+        chartSVG = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+            <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#DDD0EE" stroke-width="2" />
+            <polyline fill="none" stroke="#6B3FA0" stroke-width="3" points="${polyline}" />
+            ${coords.map(c => `
+              <circle cx="${c.x}" cy="${c.y}" r="5" fill="#6B3FA0" stroke="#fff" stroke-width="2" />
+              <text x="${c.x}" y="${c.y - 10}" text-anchor="middle" font-size="11" font-weight="900" fill="#1E1B24">${c.rm.toFixed(1)}</text>
+              <text x="${c.x}" y="${h - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#575063">${c.date.slice(5).replace('-', '/')}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      return `
+        <section class="bg-white rounded-3xl p-4 border border-nogi-border shadow-sm space-y-3">
+          <div>
+            <label class="text-xs font-bold text-muted block mb-1">最大推定RM (kg) の推移</label>
+            <select onchange="state.historyGraphExId=this.value; render();" class="w-full px-3 py-2.5 rounded-xl border border-nogi-border bg-nogi-tint/40 text-base font-black text-ink">
+              ${exList.map(e => `<option value="${e.id}" ${e.id === state.historyGraphExId ? 'selected' : ''}>${escapeHtml(e.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="pt-1">${chartSVG}</div>
+        </section>
+      `;
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportFullJSON() {
+      const filename = `kintore_backup_${todayISO()}.json`;
+      downloadTextFile(filename, JSON.stringify(db, null, 2), 'application/json');
+      showToast('バックアップ(JSON)を書き出しました', 'success');
+    }
+
+    function exportCSV() {
+      const rows = [['日付', '体調', 'ケガメモ', '部位', '種目', 'セット', '重さ(kg)', '回数', '推定RM(kg)', 'セットメモ']];
+      getLoggedDatesSorted(false).forEach(d => {
+        const w = db.workouts[d];
+        const cond = CONDITIONS.find(c => c.id === w.condition)?.label || '';
+        (w.entries || []).forEach(ent => {
+          const ex = getExercise(ent.exerciseId);
+          (ent.sets || []).forEach((s, i) => {
+            rows.push([
+              d, cond, w.injuryMemo || '', ex?.part || '', ex?.name || '',
+              i + 1, s.weight, s.reps, calcRM(s.weight, s.reps) || '', s.memo || ''
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`));
+          });
+        });
+      });
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      downloadTextFile(`kintore_export_${todayISO()}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('CSVを書き出しました', 'success');
+    }
+
+    document.getElementById('jsonFullImportInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.exercises || !imported.workouts) throw new Error('形式が不正です');
+          db = imported;
+          saveDB();
+          showToast('フル復元が完了しました', 'success');
+          render();
+        } catch (err) {
+          showToast('復元に失敗しました（JSON形式エラー）', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('jsonMonthImportInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.workouts) throw new Error('形式が不正です');
+          const today = todayISO();
+          let restoredCount = 0;
+          Object.keys(imported.workouts).forEach(dateISO => {
+            const diff = diffDays(dateISO, today);
+            if (diff >= 0 && diff <= 30) {
+              db.workouts[dateISO] = imported.workouts[dateISO];
+              restoredCount += 1;
+            }
+          });
+          // 存在しない種目だけマスタに補完
+          if (Array.isArray(imported.exercises)) {
+            imported.exercises.forEach(ex => {
+              if (!db.exercises.some(curr => curr.id === ex.id)) {
+                db.exercises.push(ex);
+              }
+            });
+          }
+          saveDB();
+          showToast(`直近1か月分（${restoredCount}日分）を復元しました`, 'success');
+          render();
+        } catch (err) {
+          showToast('復元に失敗しました（JSON形式エラー）', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    /*************************************************************************
+     * 10. モーダル & 初期化
+     *************************************************************************/
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalRoot').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalRoot').classList.add('hidden');
+      document.getElementById('modalContent').innerHTML = '';
+    }
+
+    document.getElementById('modalRoot').addEventListener('click', (e) => {
+      if (e.target.id === 'modalRoot') closeModal();
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // 初回レンダリング
+    render();
+  </script>
+</body>
+</html>
